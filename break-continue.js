@@ -14,11 +14,11 @@ for (const str of randomStr) {
 let randomString = "Belajar";
 let findChar = "a";
 
-for(let i = 0; i < randomString.length;i++){
-if(randomString[i] === findChar){
+for (let i = 0; i < randomString.length; i++) {
+  if (randomString[i] === findChar) {
     console.log(i);
     break;
-}
+  }
 }
 
 function nemu(randStr, num) {
@@ -31,5 +31,4 @@ function nemu(randStr, num) {
   }
 }
 
-nemu("Belajar",4)
-
+nemu("Belajar", 4);
