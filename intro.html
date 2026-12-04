@@ -2,13 +2,13 @@
   function calculator(number_one, number_two, operator) {
     //untuk kali
     if (operator === "+") {
-      return parseInt(number_one) + parseInt(number_two);
+      return Number(number_one) + Number(number_two);
     } else if (operator === "-") {
-      return number_one - number_two;
+      return Number(number_one) - Number(number_two);
     } else if (operator === "*") {
-      return number_one * number_two;
+      return Number(number_one) * Number(number_two);
     } else if (operator === "/") {
-      return number_one / number_two;
+      return Number(number_one) / Number(number_two);
     }
   }
   let number_one = prompt("masukkan nomor pertama");
