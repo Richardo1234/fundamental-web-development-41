@@ -28,7 +28,7 @@ function primeNumber(num) {
   }
   return result;
 }
-console.log(primeNumber(13));
+console.log(primeNumber(998));
 //nomor 3
 
 function sumNumber(n) {
