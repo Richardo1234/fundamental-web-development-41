@@ -1,0 +1,22 @@
+<script>
+  function calculator(number_one, number_two, operator) {
+    //untuk kali
+    if (operator === "+") {
+      return parseInt(number_one) + parseInt(number_two);
+    } else if (operator === "-") {
+      return number_one - number_two;
+    } else if (operator === "*") {
+      return number_one * number_two;
+    } else if (operator === "/") {
+      return number_one / number_two;
+    }
+  }
+  let number_one = prompt("masukkan nomor pertama");
+  let number_two = prompt("masukkan nomor kedua");
+  let operator = prompt("masukkan operator");
+
+  alert(calculator(number_one, number_two, operator));
+  // alert('hati hati di jalan');
+</script>
+//masukkan digit angka pertama masukkan digit angka kedua lalu masukkan opertor
+math nya +-/*
