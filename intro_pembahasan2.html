@@ -22,21 +22,19 @@
     printProduct += `${index + 1}. ${name} \n`;
   });
   let nomorProdukInput = prompt(`${printProduct} \n Masukkan Nomor Produk:`);
-  
-  function chekcout(
-    nomorProdukInput,
-    productName,
-    productsPrice,
-    productsStock,
-  ) {
+
+  function chekcout(nomorProdukInput) {
+    let print;
     for (let i = 0; i < productName.length; i++) {
-      if (Number(nomorProdukInput) === (i + 1)) {
-        alert(
-          `${productName[i]}: Rp.${productsPrice[i]} (${productsStock[i]}Pcs)`,
-        );
+      if (Number(nomorProdukInput) === i + 1) {
+        print = `${productName[i]}: Rp.${productsPrice[i]} (${productsStock[i]}Pcs)`;
       }
     }
+    return print;
   }
+
+  alert(chekcout(nomorProdukInput));
+
   //   let display = productName.forEach((name, index) => {
   //     return `${index + 1}. ${name} Masukkan Nomor Produk:`;
   //   });
