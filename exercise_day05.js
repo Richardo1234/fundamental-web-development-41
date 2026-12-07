@@ -2,7 +2,7 @@
 //a
 function mathArr(arr) {
   let acc = 0;
-  let highest1 = 0;
+  let highest1 = -Infinity;
   let lowest1 = Infinity;
   for (let i = 0; i < arr.length; i++) {
     if (arr[i] > highest1) {
