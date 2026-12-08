@@ -1,0 +1,55 @@
+<script>
+  const products = [
+    {
+      name: "Apel",
+      price: 15000,
+      stock: 15,
+    },
+    {
+      name: "Anggur",
+      price: 55000,
+      stock: 10,
+    },
+    {
+      name: "Jeruk",
+      price: 25000,
+      stock: 25,
+    },
+  ];
+
+  let printProduct = "";
+  for (let i = 0; i < products.length; i++) {
+    printProduct += `${i + 1}. ${products[i].name}: Rp.${products[i].price.toLocaleString("id-ID")} (Available Stock ${products[i].stock}) \n`;
+  }
+  let nomorProdukInput = prompt(`${printProduct} \n Select item to buy:`);
+  let quantityNumber = prompt(`Type quantity item: `);
+
+  function purchase(nomorProdukInput, quantityNumber) {
+    let print = "";
+    for (let i = 0; i < products.length; i++) {
+      if (
+        Number(nomorProdukInput) < 1 ||
+        Number(nomorProdukInput) > product.length
+      ) {
+        print = "Product not Found";
+      }
+      if (
+        Number(nomorProdukInput) === i + 1 &&
+        Number(quantityNumber) <= products[i].stock
+      ) {
+        print = `${products[i].name} x ${products[i].stock}: Rp.${(products[i].price * Number(quantityNumber)).toLocaleString("id-ID")}`;
+      }
+      if (
+        Number(nomorProdukInput) === i + 1 &&
+        Number(quantityNumber) > products[i].stock
+      ) {
+        print = `Insufficient product stock!`;
+      }
+    }
+    return print;
+  }
+//   console.log(purchase(1, 2));
+  alert(purchase(nomorProdukInput, quantityNumber));
+</script>
+<!-- materi buat live code -->
+ 
