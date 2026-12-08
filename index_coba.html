@@ -1,0 +1,83 @@
+<script>
+  const products = [
+    {
+      name: "Apel",
+      price: 15000,
+      stock: 15,
+    },
+    {
+      name: "Anggur",
+      price: 55000,
+      stock: 10,
+    },
+    {
+      name: "Jeruk",
+      price: 25000,
+      stock: 25,
+    },
+  ];
+
+  function purchase() {
+    while (true) {
+      let printProduct = "";
+
+      for (let i = 0; i < products.length; i++) {
+        printProduct += `${i + 1}. ${products[i].name}: Rp.${products[i].price.toLocaleString("id-ID")} (Available Stock ${products[i].stock})\n`;
+      }
+
+      let nomorProdukInput = prompt(`${printProduct}\nSelect item to buy:`);
+
+      // Jika user menekan Cancel
+      if (nomorProdukInput === null) {
+        alert("Transaction cancelled!");
+        continue;
+      }
+
+      let nomorProduk = Number(nomorProdukInput);
+
+      // Validasi nomor produk
+      if (
+        !Number.isInteger(nomorProduk) ||
+        nomorProduk < 1 ||
+        nomorProduk > products.length
+      ) {
+        alert("Product not Found");
+        continue;
+      }
+
+      // Memilih produk berdasarkan nomor
+      let selectedProduct = products[nomorProduk - 1];
+
+      let quantityInput = prompt("Type quantity item:");
+
+      // Jika user menekan Cancel pada quantity
+      if (quantityInput === null) {
+        continue;
+      }
+
+      let quantityNumber = Number(quantityInput);
+
+      // Validasi quantity
+      if (
+        !Number.isInteger(quantityNumber) ||
+        quantityNumber <= 0 ||
+        quantityNumber > selectedProduct.stock
+      ) {
+        alert("Insufficient product stock!");
+        continue;
+      }
+
+      // Menghitung total harga
+      let totalPrice = selectedProduct.price * quantityNumber;
+
+      // Mengurangi stok
+      //   selectedProduct.stock -= quantityNumber;
+
+      alert(
+        `${selectedProduct.name} x ${quantityNumber}: Rp.${totalPrice.toLocaleString("id-ID")}`,
+      );
+    }
+  }
+
+  purchase();
+</script>

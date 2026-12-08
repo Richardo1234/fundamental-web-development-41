@@ -25,31 +25,38 @@
   let quantityNumber = prompt(`Type quantity item: `);
 
   function purchase(nomorProdukInput, quantityNumber) {
-    let print = "";
     for (let i = 0; i < products.length; i++) {
       if (
         Number(nomorProdukInput) < 1 ||
-        Number(nomorProdukInput) > product.length
+        Number(nomorProdukInput) > products.length
       ) {
-        print = "Product not Found";
+        alert("Product not Found");
+        // nomorProdukInput = `${printProduct} \n Select item to buy:`;
       }
+
       if (
         Number(nomorProdukInput) === i + 1 &&
         Number(quantityNumber) <= products[i].stock
       ) {
-        print = `${products[i].name} x ${products[i].stock}: Rp.${(products[i].price * Number(quantityNumber)).toLocaleString("id-ID")}`;
+        alert(
+          `${products[i].name} x ${products[i].stock}: Rp.${(products[i].price * Number(quantityNumber)).toLocaleString("id-ID")}`,
+        );
+        // nomorProdukInput = `${printProduct} \n Select item to buy:`;
+      } else if (Number(nomorProdukInput) === null) {
+        prompt(`${printProduct} \n Select item to buy:`);
       }
       if (
         Number(nomorProdukInput) === i + 1 &&
         Number(quantityNumber) > products[i].stock
       ) {
-        print = `Insufficient product stock!`;
+        alert(`Insufficient product stock!`);
+        // quantityNumber = `Type quantity item: `;
+      } else if (Number(quantityNumber) === null) {
+        prompt(`Type quantity item: `);
       }
     }
-    return print;
   }
-//   console.log(purchase(1, 2));
   alert(purchase(nomorProdukInput, quantityNumber));
+  //   console.log(purchase(1, 2));
 </script>
 <!-- materi buat live code -->
- 
