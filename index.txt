@@ -1,0 +1,450 @@
+//function twoSum
+
+function twoSum(nums, target) {
+    const map = new Map();
+
+    for (let i = 0; i < nums.length; i++) {
+        const complement = target - nums[i];
+
+        if (map.has(complement)) {
+            return [map.get(complement), i];
+        }
+
+        map.set(nums[i], i);
+    }
+}
+
+//contain duplicate
+
+function containsDuplicate(nums) {
+    const seen = new Set();
+
+    for (const num of nums) {
+        if (seen.has(num)) {
+            return true;
+        }
+
+        seen.add(num);
+    }
+
+    return false;
+}
+
+
+//valid anagram
+
+function isAnagram(s, t) {
+    if (s.length !== t.length) {
+        return false;
+    }
+
+    const count = {};
+
+    for (const char of s) {
+        count[char] = (count[char] || 0) + 1;
+    }
+
+    for (const char of t) {
+        if (!count[char]) {
+            return false;
+        }
+
+        count[char]--;
+    }
+
+    return true;
+}
+
+//best time to buy and sell stock
+
+function maxProfit(prices) {
+    let minPrice = Infinity;
+    let maxProfit = 0;
+
+    for (const price of prices) {
+        if (price < minPrice) {
+            minPrice = price;
+        }
+
+        const profit = price - minPrice;
+
+        if (profit > maxProfit) {
+            maxProfit = profit;
+        }
+    }
+
+    return maxProfit;
+}
+
+//valid parenteheses
+
+function isValid(s) {
+    const stack = [];
+
+    const pairs = {
+        ")": "(",
+        "}": "{",
+        "]": "["
+    };
+
+    for (const char of s) {
+        if (char === "(" || char === "{" || char === "[") {
+            stack.push(char);
+        } else {
+            if (stack.pop() !== pairs[char]) {
+                return false;
+            }
+        }
+    }
+
+    return stack.length === 0;
+}
+
+//max sub array
+
+function maxSubArray(nums) {
+    let currentSum = nums[0];
+    let maxSum = nums[0];
+
+    for (let i = 1; i < nums.length; i++) {
+        currentSum = Math.max(
+            nums[i],
+            currentSum + nums[i]
+        );
+
+        maxSum = Math.max(maxSum, currentSum);
+    }
+
+    return maxSum;
+}
+
+//binary search
+
+function search(nums, target) {
+    let left = 0;
+    let right = nums.length - 1;
+
+    while (left <= right) {
+        const mid = Math.floor((left + right) / 2);
+
+        if (nums[mid] === target) {
+            return mid;
+        }
+
+        if (nums[mid] < target) {
+            left = mid + 1;
+        } else {
+            right = mid - 1;
+        }
+    }
+
+    return -1;
+}
+
+//merge two list
+
+function mergeTwoLists(list1, list2) {
+    const dummy = new ListNode(0);
+    let current = dummy;
+
+    while (list1 && list2) {
+        if (list1.val <= list2.val) {
+            current.next = list1;
+            list1 = list1.next;
+        } else {
+            current.next = list2;
+            list2 = list2.next;
+        }
+
+        current = current.next;
+    }
+
+    current.next = list1 || list2;
+
+    return dummy.next;
+}
+
+//palindrome
+
+function isPalindrome(x) {
+    if (x < 0) {
+        return false;
+    }
+
+    const reversed = Number(
+        String(x).split("").reverse().join("")
+    );
+
+    return x === reversed;
+}
+//missing number
+
+function missingNumber(nums) {
+    const n = nums.length;
+
+    const expectedSum = n * (n + 1) / 2;
+
+    const actualSum = nums.reduce(
+        (total, num) => total + num,
+        0
+    );
+
+    return expectedSum - actualSum;
+}
+//contoh object
+const str = "javascript";
+
+// Expected output:
+// {
+//   j: 1,
+//   a: 2,
+//   v: 1,
+//   s: 1,
+//   c: 1,
+//   r: 2,
+//   i: 1,
+//   p: 1,
+//   t: 1
+// }
+
+//contoh coding
+// in the same quantity. Only consider characters, not spaces
+5// or punctuation. Consider capital letters to be the same as lower case
+6//Examples
+7 // anagrams('coding money, money coding') True
+8// anagrams('RAIL! SAFETY!', 'fairy tales') -> True
+9// anagrams('Hi there', 'Bye there') False
+10 function charMap(str){
+21 const charmap = ()
+12 str str.toLowerCase().replace(/[\W]/g,'')
+13 forflet char of str){
+14 charmap [char] ++charmap [char || 1
+15
+16 return charmар
+17}
+
+19 function anagrams (stringA, string) {
+20 //Step 1: Build Char Map for stringA
+21 const charmapA charMap(stringA)
+22
+25
+//Step 2: Build Char Map for stringB 23
+charMap(stringB) 24 const charmap
+26 //Step 3: Compare each character in the both the Char Maps
+27 if(Object.keys(charmapA).length != Object.keys(charmapB).length) return false
+28
+29 forflet key in charmapA)
+30 if(charmapa [key]!== charmapB[key]) return false
+31
+32
+33 return true
+34
+35}
+36
+37
+38 console.log(anagrams coding money', 'money coding'));
+
+//contoh kodingan
+1// Directions
+2/ Given a string, return true if the string is a palindrome
+3 // or false if it is not. Palindromes are strings that
+// fore the same word if it is reversed.
+Examples:
+7// palindrome("kayak") true
+8// palindrome("madan") true
+9// palindrome("codingnoney") false //yenomgnidoc
+18
+11 function palindrome (str) {
+13
+const reversed str.split(").reverse().join()
+14 return str reversed
+15
+16)
+17
+18 console.log(palindrome('codingmoney'));
+
+//contoh kodingan
+// Directions
+2/ Given an integer, return an integer that is the reverse
+3 // ordering of numbers.
+4// Examples
+5/1 reverseInt(15) 51
+6 //reverseInt(981) 189
+7 reverseInt(508) 5
+8 //reverseInt(-15)-51
+9 //reverseInt(-90) -9
+18
+11 function reverseInt(n) {
+12 const reversed n.toString().split(').reverse().join(**)
+13 return parseInt(reversed) Math.sign(n)
+14}
+15
+16 console.log(reverseInt(-15));
+//contoh kodingan
+
+6//maxChar("apple 1231111") "1"
+8 function maxChar(str) (
+9 const charMap = ()
+10 Let max=
+11 let maxChar =
+12 forilet char of str)
+13 charMap[char] ++charMap[char] 1
+14
+15
+16 forllet key in charMap){
+17 if(charMap [key] > max) (
+18
+max charMap[key]
+19 maxChar key
+28
+21
+}
+22
+23 return maxChar
+24)
+25
+26 console.log(maxChar("abcccccccd"));
+
+//contoh kodingan
+2// Given an array and chunk size, divide the array into many subarrays
+// where each subarray is of length size
+// Examples
+5//chunk([1, 2, 3, 41, 2)[1, 2], [3, 4]1
+6//chunk(11, 2, 3, 4, 5), 2) [[1, 2], [3, 4], [5]]
+7//chunk([1, 2, 3, 4, 5, 6, 7, 81, 3) [[1, 2, 3], [4, 5, 6], [7, 8]]
+8//chunk([1, 2, 3, 4, 51, 4) [ 1, 2, 3, 4], [5]]
+9//chunk([1, 2, 3, 4, 5], 10) [[ 1, 2, 3, 4, 5]1
+10
+11 function chunk(array, size) {
+12 const result = []
+13 let index = 0
+while(index<array.length) (
+15 result.push(array.slice(index, index+size))
+index + size
+18 return result;
+19)
+20
+21 console.log(chunk (1, 2, 3, 4), 2));
+
+//contoh kodingan
+// Examples
+//capitalize('this is mukhtar from coding money') > 'This Is Mukhtar From Coding Money'
+// capitalize('what is titlecase?') > 'What Is Titlecase?'
+8// capitalize('titles of books, movies, songs, plays and other works') 'Titles Of Books, Movies, Songs, Plays And Other
+Works
+9
+18 function capitalize(str) {
+str.split('') 11 const words
+//['this', 'is', 'mukhtar'..1 22
+const result[] 13
+14
+15 return words.map(word word [0].toUpperCase() + word.slice(1)).join()
+16
+17)
+18
+19
+20 console.log(capitalize('this is mukhtar from coding money'));
+//contoh kodingan
+// Directions
+2// Check to see if two provided strings are anagrams of eachother.
+// One string is an anagram of another if it uses the same characters
+// in the same quantity. Only consider characters, not spaces
+5// or punctuation. Consider capital letters to be the same as lower case
+6// Examples
+7// anagrams('coding money', 'money coding')-> True
+8 // anagrams('RAIL! SAFETY!', 'fairy tales True
+9// anagrams('Hi there', 'Bye there') -> False
+10
+11 function cleanStr(str) {
+12 return str.toLowerCase().replace(/[\W]/g,'').split(").sort().join() 13)
+14 function anagrams (stringA, stringB) (
+15
+16 return cleanStr(stringA) cleanStr(stringB) 17
+18)
+19
+20
+21 console.log(anagrams Hi there', 'Bye there')); 22
+23
+24 // function charMap(str) (
+25 // const charmap()
+26 // str str.toLowerCase().replace(/[\WI/g,'')
+
+//contoh kodingan
+// Examples
+6//vowels ('Hi There!')→3
+7// vowels('How are you?') -> 5
+// vowels('Coding Money') -> 4
+9// vowels('why?')->0
+10
+11 function vowels(str) {
+12 const vowelCheck ['a', 'e', '1', 'o', 'u')
+13
+14 let count=0
+15
+16 forflet char of str){(
+17 if (vowelCheck.includes (char)) count++
+18)
+19
+20 return count
+213
+22
+23 console.log(vowels ('Coding Money'));
+24
+25 // function vowels(str) (
+26 // const matches = str.match(/[aeiou]/gi)
+27 //return matches ? matches. Length:0
+28 // }
+
+//contoh kodingan
+//
+12 //
+13 //
+14 // steps(4)
+15 //
+16 //
+17 //
+18 //
+20 function steps(n) {
+21 forilet row=1; roween; row++){
+22 let Line
+23 for(let col=1; colon; col++) {
+24 if(colorow)(
+19
+25 Line =''
+26 Jelse{
+27 Line
+28 }
+29
+30 console.log(line)
+31)
+32)
+33
+34 steps(3)
+
+//contoh kodingan
+10 //
+11 //
+12 // pyramid(3)
+13 //
+14 //
+15 //
+16
+17 function pyramid(n) {
+18 const mid Math.floor((2n-1)/2)
+19 for(let row-e; row<n; row++){
+28 let line
+21 for(let col; col<2+n-1; col++){
+22
+if(col mid row && col mid row){
+23
+line +=#
+24 Jelse
+25
+line
+26 }
+27
+29
+28 console.log(line)
+38}
+31
+32 pyramid(3)
